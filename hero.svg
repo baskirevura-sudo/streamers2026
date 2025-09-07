@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#20e3b2"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="#0f1117"/>
+  <g fill="url(#g)" opacity="0.9">
+    <rect x="80" y="120" width="300" height="180" rx="16"/>
+    <rect x="520" y="80" width="260" height="160" rx="16"/>
+    <rect x="460" y="300" width="360" height="180" rx="16"/>
+  </g>
+  <g fill="#0b0c10">
+    <circle cx="260" cy="210" r="40"/>
+    <circle cx="640" cy="160" r="34"/>
+    <circle cx="640" cy="400" r="44"/>
+  </g>
+  <text x="80" y="560" fill="#a0a7b4" font-family="system-ui" font-size="28">Демо‑иллюстрация: сцены стрима</text>
+</svg>

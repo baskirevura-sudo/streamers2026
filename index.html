@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Стримеры 2025 — каталог и тренды</title>
+  <meta name="description" content="Каталог стримеров 2025: тренды, платформа, жанры. Поиск и фильтры, тёмная тема."/>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <img src="assets/logo.svg" alt="Логотип" width="32" height="32">
+        <span>Стримеры<span class="accent">2025</span></span>
+      </a>
+      <nav class="nav">
+        <a href="#trending">Тренды</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#stats">Статистика</a>
+        <a href="#news">Новости</a>
+      </nav>
+      <button id="themeToggle" class="icon-btn" aria-label="Переключить тему" title="Тёмная/светлая тема">🌓</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Открой новых <span class="accent">стримеров</span> в 2025</h1>
+          <p>Ищите по платформам и жанрам. Следите за трендами и растущими каналами.</p>
+          <form id="searchForm" class="search-bar" onsubmit="return false;">
+            <input id="searchInput" type="search" placeholder="Поиск по имени, тегам, играм…" autocomplete="off" />
+            <select id="platformFilter" aria-label="Платформа">
+              <option value="">Все платформы</option>
+              <option value="Twitch">Twitch</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Kick">Kick</option>
+            </select>
+            <select id="genreFilter" aria-label="Жанр">
+              <option value="">Все жанры</option>
+              <option>FPS</option>
+              <option>MOBA</option>
+              <option>IRL</option>
+              <option>Strategy</option>
+              <option>Variety</option>
+              <option>Esports</option>
+            </select>
+            <button id="clearFilters" class="btn-secondary" type="button">Сброс</button>
+          </form>
+        </div>
+        <picture class="hero-art">
+          <img src="assets/hero.svg" alt="Графика: стримы и чат" loading="lazy">
+        </picture>
+      </div>
+    </section>
+
+    <section id="trending" class="section">
+      <div class="container">
+        <h2>Трендовые сейчас</h2>
+        <div id="trendingRow" class="cards-row"></div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="container">
+        <h2>Каталог стримеров</h2>
+        <div id="catalogGrid" class="grid"></div>
+        <div class="empty" id="emptyState" hidden>Ничего не найдено. Попробуйте изменить фильтры.</div>
+      </div>
+    </section>
+
+    <section id="stats" class="section alt">
+      <div class="container">
+        <h2>Статистика платформ (демо)</h2>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">Стримеров в каталоге</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="statTwitch">0</div>
+            <div class="stat-label">На Twitch</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="statYouTube">0</div>
+            <div class="stat-label">На YouTube</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="statKick">0</div>
+            <div class="stat-label">На Kick</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="section">
+      <div class="container">
+        <h2>Новости и апдейты</h2>
+        <ul class="news-list" id="newsList">
+          <li>Июль 2025: Появились новые инструменты совместных трансляций.</li>
+          <li>Май 2025: Рост IRL-контента и форматов «24 часа».</li>
+          <li>Март 2025: Обновления систем рекомендаций на платформах.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <small>© 2025 Стримеры 2025. Демонстрационный сайт (данные вымышлены).</small>
+      <div class="footer-links">
+        <a href="#">Политика</a>
+        <a href="#">Контакты</a>
+        <a href="#">Подписка</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="profileModal" class="modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-btn modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+      <div class="modal-body">
+        <img id="modalAvatar" class="avatar-lg" alt="Аватар стримера" />
+        <div class="modal-content">
+          <h3 id="modalTitle">Имя стримера</h3>
+          <p id="modalBio">Описание</p>
+          <div class="modal-meta">
+            <span class="chip" id="modalPlatform"></span>
+            <span class="chip" id="modalGenre"></span>
+            <span class="chip" id="modalLang"></span>
+          </div>
+          <a id="modalLink" class="btn" target="_blank" rel="noopener">Перейти на канал</a>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
